@@ -4,90 +4,108 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Coffee Corner</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <header>
+        <h2>Coffee Corner</h2>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#contact">Contact</a>
+    </header>
+
     <main>
-        <h1 id="home">COFFEE CORNER</h1>
-        <p>Your Daily Cup of Happiness</p>
-        <hr>
-        <nav class="nav-buttons" aria-label="Main navigation">
-            <a href="#home">
-                <button type="button">Home</button>
-            </a>
-            <a href="#Menu">
-                <button type="button">Our Menu</button>
-            </a>
-            <a href="#Contact Us">
-                <button type="button">Contact Us</button>
-            </a>
-        </nav>
+        <section class="hero" id="home">
+            <article class="hero-text">
+                <p>Your daily cup of happiness</p>
+                <h1>Start your day with a good coffee</h1>
+                <p>Freshly made coffee to make your day a little better.</p>
+                <a class="button" href="#menu">View Our Menu</a>
+            </article>
+            <img src="morning-coffee-aroma-stockcake.jpg" alt="A warm cup of coffee">
+        </section>
 
-        <h1>Start Your Day With a Coffee</h1>
-        <p>Enjoy the perfect coffee to make your day better!</p>
-        <img src="morning-coffee-aroma-stockcake.jpg" alt="A steaming cup of coffee" width="320" height="320">
-        <a href="#buy">
-            <button type="button">Buy Now</button>
-        </a>
-    
-    <h2 id="Menu">Our Different Kinds of Coffee</h2>
-    <p>Choose your favorite coffee!</p>
+        <section class="shop">
+        <section class="menu" id="menu">
+            <h2>Our Coffee Menu</h2>
+            <p>Choose your favorite and enjoy every sip.</p>
 
-    <h3>1. Americano</h3>
-    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=300" width="200">
-    <p>Strong and delicious coffee.</p>
-    <p>Price: ₱80</p>
+            <article class="coffee-card" data-price="80">
+                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600" alt="A freshly made Americano">
+                <h3>Americano</h3>
+                <p>Strong, smooth, and simple.</p>
+                <p class="price">₱80</p>
+                <p class="quantity-control">
+                    Quantity:
+                    <button type="button" class="minus">-</button>
+                    <span class="quantity">1</span>
+                    <button type="button" class="plus">+</button>
+                </p>
+                <button type="button" class="add-order">Add to Order</button>
+            </article>
 
+            <article class="coffee-card" data-price="110">
+                <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=600" alt="A creamy cappuccino">
+                <h3>Cappuccino</h3>
+                <p>Rich coffee topped with milk foam.</p>
+                <p class="price">₱110</p>
+                <p class="quantity-control">
+                    Quantity:
+                    <button type="button" class="minus">-</button>
+                    <span class="quantity">1</span>
+                    <button type="button" class="plus">+</button>
+                </p>
+                <button type="button" class="add-order">Add to Order</button>
+            </article>
 
-    <h3>3. Cappuccino</h3>
-    <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=300" width="200">
-    <p>Rich coffee with milk foam.</p>
-    <p>Price: ₱110</p>
+            <article class="coffee-card" data-price="90">
+                <img src="iced coffee.jpg" alt="A glass of iced coffee">
+                <h3>Iced Coffee</h3>
+                <p>Cold, sweet, and refreshing.</p>
+                <p class="price">₱90</p>
+                <p class="quantity-control">
+                    Quantity:
+                    <button type="button" class="minus">-</button>
+                    <span class="quantity">1</span>
+                    <button type="button" class="plus">+</button>
+                </p>
+                <button type="button" class="add-order">Add to Order</button>
+            </article>
+        </section>
 
-    <h3>4. Iced Coffee</h3>
-    <img src="iced coffee.jpg" width="200">
-    <p>Cold and refreshing coffee.</p>
-    <p>Price: ₱90</p>
+        <section class="order" id="order">
+            <h2>Your Order</h2>
+            <ul id="orders"></ul>
+            <p>Total: ₱<span id="total">0</span></p>
+            <label for="payment">Cash payment (₱)</label>
+            <input id="payment" type="number" min="0" step="1">
+            <button type="button" id="place-order">Confirm Payment</button>
+            <p id="order-message"></p>
 
-    <hr>
+            <section id="receipt" hidden>
+                <h2>Coffee Corner Receipt</h2>
+                <p id="receipt-date"></p>
+                <ul id="receipt-orders"></ul>
+                <p>Total: ₱<span id="receipt-total">0</span></p>
+                <p>Paid: ₱<span id="receipt-paid">0</span></p>
+                <p>Change: ₱<span id="receipt-change">0</span></p>
+                <h3>Thank you for your order!</h3>
+            </section>
+        </section>
+        </section>
 
-    <h2 id="buy">Buy Your Favorite Coffee!</h2>
-    <p>Choose your coffee and enjoy every sip.</p>
-
-    <h3>Americano - ₱80</h3>
-    <div class="quantity-control">
-        <button type="button">-</button>
-        <input type="number" value="1" min="1" readonly>
-        <button type="button">+</button>
-    </div>
-    <button type="button">Buy Now</button>
-
-    <h3>Caffe Latte - ₱100</h3>
-    <div class="quantity-control">
-        <button type="button">-</button>
-        <input type="number" value="1" min="1" readonly>
-        <button type="button">+</button>
-    </div>
-    <button type="button">Buy Now</button>
-
-    <h3>Cappuccino - ₱110</h3>
-    <div class="quantity-control">
-        <button type="button">-</button>
-        <input type="number" value="1" min="1" readonly>
-        <button type="button">+</button>
-    </div>
-    <button type="button">Buy Now</button>
-
-    <h3>Iced Coffee - ₱90</h3>
-    <div class="quantity-control">
-        <button type="button">-</button>
-        <input type="number" value="1" min="1" readonly>
-        <button type="button">+</button>
-    </div>
-    <button type="button">Buy Now</button>
-
-    <hr>
-
-    <h2>Thank You for Visiting!</h2>
+        <section class="contact" id="contact">
+            <h2>Contact Us</h2>
+            <p>Cellphone Number:<a href="tel:09125648672">09125648672</a></p>
+            <p>Facebook: Coffee Corner</p>
+            <p>Instagram: @coffeecorner</p>
+        </section>
     </main>
+
+    <footer>
+        <h2>Thanks for visiting Coffee Corner!</h2>
+        <p>Come by and enjoy your favorite coffee with us.</p>
+    </footer>
+    <script src="script.js"></script>
 </body>
 </html>
