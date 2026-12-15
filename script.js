@@ -52,4 +52,5 @@ document.querySelector("#place-order").onclick = function () {
     document.querySelector("#receipt-change").textContent = payment - total;
     document.querySelector("#receipt").hidden = false;
     message.textContent = "Payment received. Your receipt is below.";
+    console.assert(typeof total === "number", "CI Test Failed: Total must be a number");
 };
